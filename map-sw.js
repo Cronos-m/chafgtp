@@ -1,8 +1,8 @@
-const CACHE = 'mapas-ia-v2';
+const CACHE = 'mapas-ia-v3';
 const SHELL = ['./map.html', './map-manifest.json', './icon-map.png'];
 
 self.addEventListener('install', e => {
-    e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+    e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

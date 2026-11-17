@@ -538,8 +538,8 @@
                         name: 'Países',
                         forceWord: 'Japón',
                         trigger: 'paises',
-                        list: ['Afganistán', 'Albania', 'Alemania', 'Andorra', 'Angola', 'Antigua y Barbuda', 'Arabia Saudita', 'Argelia', 'Argentina', 'Armenia', 'Australia', 'Austria', 'Azerbaiyán', 'Bahamas', 'Bangladés', 'Barbados', 'Baréin', 'Bélgica', 'Belice', 'Benín', 'Bielorrusia', 'Birmania', 'Bolivia', 'Bosnia y Herzegovina', 'Botsuana', 'Brasil', 'Brunéi', 'Bulgaria', 'Burkina Faso', 'Burundi', 'Bután', 'Cabo Verde', 'Camboya', 'Camerún', 'Canadá', 'Catar', 'Chad', 'Chile', 'China', 'Chipre', 'Colombia', 'Comoras', 'Corea del Norte', 'Corea del Sur', 'Costa de Marfil', 'Costa Rica', 'Croacia', 'Cuba', 'Dinamarca', 'Dominica', 'Ecuador', 'Egipto', 'El Salvador', 'Emiratos Árabes Unidos', 'Eritrea', 'Eslovaquia', 'Eslovenia', 'España', 'Estados Unidos', 'Estonia', 'Etiopía', 'Filipinas', 'Finlandia', 'Fiyi', 'Francia', 'Gabón', 'Gambia', 'Georgia', 'Ghana', 'Granada', 'Grecia', 'Guatemala', 'Guinea', 'Guinea-Bisáu', 'Guinea Ecuatorial', 'Guyana', 'Haití', 'Honduras', 'Hungría', 'India', 'Indonesia', 'Irak', 'Irán', 'Irlanda', 'Islandia', 'Islas Marshall', 'Islas Salomón', 'Israel', 'Italia', 'Jamaica', 'Japón', 'Jordania', 'Kazajistán', 'Kenia', 'Kirguistán', 'Kiribati']
-                    },
+                        list: []
+                    }
                 ]
             },
             images: { enabled: true, presets: [{ id: 'forced_image_active', name: 'Imagen 1', trigger: 'genera una imagen' }] },
@@ -785,11 +785,60 @@
 
         document.addEventListener('DOMContentLoaded', loadConfig);
     </script>
+    <div class="px-4 pb-10 pt-2 text-center space-y-2">
+        <button id="install-btn" onclick="installApp()" class="hidden text-xs px-4 py-2.5 rounded-xl bg-blue-600 text-white font-medium">Instalar app</button>
+        <div><button onclick="runInstallDiagnostics()" class="text-[11px] text-neutral-500 underline">Diagnóstico de instalación</button></div>
+    </div>
+
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./config-sw.js', { scope: './config.html' }).catch(e => console.log('SW config error:', e));
+                navigator.serviceWorker.register('./config-sw.js', { scope: './config' }).catch(e => console.log('SW config error:', e));
             });
+        }
+
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', e => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('install-btn').classList.remove('hidden');
+        });
+        window.addEventListener('appinstalled', () => document.getElementById('install-btn').classList.add('hidden'));
+
+        async function installApp() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            document.getElementById('install-btn').classList.add('hidden');
+        }
+
+        async function runInstallDiagnostics() {
+            const out = [];
+            const ok = (cond, text) => out.push((cond ? '✓ ' : '✗ ') + text);
+            ok(location.protocol === 'https:' || location.hostname === 'localhost', 'Conexión segura (HTTPS)');
+            try {
+                const link = document.querySelector('link[rel=manifest]');
+                const r = await fetch(link.href, { cache: 'no-store' });
+                const m = await r.json();
+                ok(r.ok, 'Manifest carga: ' + m.name);
+                const scope = new URL(m.scope || './', link.href), start = new URL(m.start_url, link.href);
+                ok(location.href.startsWith(scope.href), 'Esta URL está dentro del scope (' + scope.pathname + ')');
+                ok(start.href.startsWith(scope.href), 'start_url dentro del scope');
+                for (const ic of (m.icons || [])) {
+                    const u = new URL(ic.src, link.href);
+                    const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = u.href; });
+                    ok(!!img, 'Icono ' + ic.sizes + (img ? ' (real ' + img.naturalWidth + 'x' + img.naturalHeight + ')' : ' NO carga: ' + u.pathname));
+                }
+            } catch (e) { ok(false, 'Manifest: ' + e.message); }
+            try {
+                const reg = await navigator.serviceWorker.getRegistration('./config.html');
+                ok(!!reg && !!reg.active, 'Service worker activo' + (reg ? ' (scope ' + new URL(reg.scope).pathname + ')' : ''));
+            } catch (e) { ok(false, 'Service worker no disponible'); }
+            ok(!!(navigator.serviceWorker && navigator.serviceWorker.controller), 'Página controlada por el SW (si falla, recarga una vez)');
+            ok(matchMedia('(display-mode: standalone)').matches, 'Abierta como app instalada (solo ✓ si ya está instalada)');
+            if (/iphone|ipad/i.test(navigator.userAgent)) out.push('\niPhone: Compartir → Añadir a pantalla de inicio (desde Safari).');
+            alert(out.join('\n'));
         }
     </script>
 </body>

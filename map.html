@@ -71,7 +71,7 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./map-sw.js', { scope: './map.html' }).catch(e => console.log('SW map error:', e));
+                navigator.serviceWorker.register('./map-sw.js', { scope: './map' }).catch(e => console.log('SW map error:', e));
             });
         }
     </script>
