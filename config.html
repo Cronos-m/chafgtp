@@ -47,154 +47,214 @@
         </span>
     </header>
 
-    <!-- Navegación por Pestañas -->
-    <nav class="px-4 pt-4 pb-2 flex gap-2 overflow-x-auto">
-        <button onclick="switchTab('bag')" id="tab-bag" class="tab-active flex-1 py-2.5 px-3 rounded-xl border border-transparent text-xs font-medium transition-all">
-            Force Bag
+    <!-- Menú Inicial: 1. Inicio y 2. Instrucciones -->
+    <nav class="px-4 pt-4 pb-2 max-w-xl mx-auto flex gap-2">
+        <button onclick="switchMenu('inicio')" id="menu-inicio" class="tab-active flex-1 py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold transition-all text-left">
+            1. Inicio
         </button>
-        <button onclick="switchTab('images')" id="tab-images" class="flex-1 py-2.5 px-3 rounded-xl border border-transparent text-xs font-medium text-neutral-400 transition-all">
-            Imágenes
-        </button>
-        <button onclick="switchTab('map')" id="tab-map" class="flex-1 py-2.5 px-3 rounded-xl border border-transparent text-xs font-medium text-neutral-400 transition-all">
-            Map
+        <button onclick="switchMenu('instrucciones')" id="menu-instrucciones" class="flex-1 py-2.5 px-3 rounded-xl border border-transparent text-xs font-semibold text-neutral-400 transition-all text-left">
+            2. Instrucciones
         </button>
     </nav>
 
-    <main class="px-4 pt-2 max-w-xl mx-auto space-y-4">
+    <!-- ================= 1. INICIO ================= -->
+    <div id="view-inicio">
+        <!-- Sub-navegación de herramientas en Inicio -->
+        <div class="px-4 pt-2 pb-2 max-w-xl mx-auto flex gap-2 overflow-x-auto">
+            <button onclick="switchTab('bag')" id="tab-bag" class="tab-active flex-1 py-2 px-3 rounded-xl border border-transparent text-xs font-medium transition-all">
+                Force Bag
+            </button>
+            <button onclick="switchTab('images')" id="tab-images" class="flex-1 py-2 px-3 rounded-xl border border-transparent text-xs font-medium text-neutral-400 transition-all">
+                Imágenes
+            </button>
+            <button onclick="switchTab('map')" id="tab-map" class="flex-1 py-2 px-3 rounded-xl border border-transparent text-xs font-medium text-neutral-400 transition-all">
+                Map
+            </button>
+        </div>
 
-        <!-- ================= PESTAÑA 1: DIGITAL FORCE BAG ================= -->
-        <section id="section-bag" class="space-y-4">
-            <div class="card p-4 flex items-center justify-between">
-                <div>
-                    <h2 class="text-sm font-semibold">Digital Force Bag</h2>
-                    <p class="text-xs text-neutral-400">Listas predeterminadas con forzaje exacto</p>
-                </div>
-                <label class="relative inline-flex items-center cursor-pointer">
-                    <input type="checkbox" id="bag-enabled" onchange="saveConfig()" class="sr-only peer">
-                    <div class="w-11 h-6 bg-neutral-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-            </div>
+        <main class="px-4 pt-2 max-w-xl mx-auto space-y-4">
 
-            <!-- Selector de Rutina Guardada -->
-            <div class="card p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                    <label class="text-xs font-medium text-neutral-300">Seleccionar Lista Activa</label>
-                    <button onclick="createNewBagPreset()" class="text-xs text-blue-400 font-medium">+ Crear nueva lista</button>
-                </div>
-                <select id="bag-preset-select" onchange="loadSelectedBagPreset()" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3 py-2.5 text-sm outline-none">
-                </select>
-            </div>
-
-            <!-- Campos de Edición de la Rutina Activa -->
-            <div class="card p-4 space-y-3.5">
-                <div>
-                    <label class="block text-xs text-neutral-400 mb-1">1. Nombre de la Lista (Reconocimiento)</label>
-                    <input type="text" id="bag-name" placeholder="Ej: Canciones, Películas, Bebidas" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs text-neutral-400 mb-1">2. Palabra a forzar</label>
-                    <input type="text" id="bag-force-word" placeholder="Ej: Bohemian Rhapsody" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 text-amber-300 font-medium">
-                </div>
-
-                <div>
-                    <label class="block text-xs text-neutral-400 mb-1">3. Palabra clave identificadora (Disparador)</label>
-                    <input type="text" id="bag-trigger" placeholder="Ej: canciones" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
-                    <p class="text-[11px] text-neutral-500 mt-1">Flujo: escribe <span class="text-neutral-300 font-mono">33  </span> (posición + doble espacio) y aparece <span class="text-neutral-300 font-mono">"Dame una lista de 100 "</span>; luego escribes esta palabra clave (ej: <span class="text-neutral-300 font-mono">canciones</span>) y se usa la lista que la tenga como disparador.</p>
-                </div>
-
-                <div>
-                    <div class="flex items-center justify-between mb-1">
-                        <label class="text-xs text-neutral-400">4. Elementos de la Lista (Exactamente 100)</label>
-                        <span id="bag-count" class="text-xs font-mono text-neutral-400">0 / 100</span>
+            <!-- PESTAÑA 1: DIGITAL FORCE BAG -->
+            <section id="section-bag" class="space-y-4">
+                <div class="card p-4 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-sm font-semibold">Digital Force Bag</h2>
+                        <p class="text-xs text-neutral-400">Listas predeterminadas con forzaje exacto</p>
                     </div>
-                    <textarea id="bag-list" rows="8" placeholder="Pega aquí tus 100 elementos uno por línea..." class="w-full bg-[#141414] border border-[#333] rounded-xl p-3 text-xs leading-relaxed outline-none focus:border-blue-500 font-mono"></textarea>
-                    
-                    <div class="flex items-center justify-between mt-3 pt-3 border-t border-[#282828]">
-                        <button onclick="shuffleBagList()" class="text-xs px-3 py-2 rounded-lg bg-[#282828] hover:bg-[#333] text-neutral-300">Mezclar orden</button>
-                        <div class="flex gap-2">
-                            <button onclick="deleteCurrentBagPreset()" class="text-xs px-3 py-2 rounded-lg bg-red-500/10 text-red-400">Eliminar</button>
-                            <button onclick="saveCurrentBagPreset()" class="text-xs px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium">Guardar Lista</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= PESTAÑA 2: IMÁGENES ================= -->
-        <section id="section-images" class="space-y-4 hidden">
-            <div class="card p-4 flex items-center justify-between">
-                <div>
-                    <h2 class="text-sm font-semibold">Predicción de Imagen</h2>
-                    <p class="text-xs text-neutral-400">Simula 5s de carga y revela tu foto</p>
-                </div>
-                <label class="relative inline-flex items-center cursor-pointer">
-                    <input type="checkbox" id="img-enabled" onchange="saveConfig()" class="sr-only peer">
-                    <div class="w-11 h-6 bg-neutral-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-            </div>
-
-            <div class="card p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                    <label class="text-xs font-medium text-neutral-300">Seleccionar imagen</label>
-                    <button onclick="createNewImagePreset()" class="text-xs text-blue-400 font-medium">+ Nueva imagen</button>
-                </div>
-                <select id="img-preset-select" onchange="loadSelectedImagePreset()" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3 py-2.5 text-sm outline-none"></select>
-            </div>
-
-            <div class="card p-4 space-y-4">
-                <div>
-                    <label class="block text-xs text-neutral-400 mb-1">Nombre (solo para ti)</label>
-                    <input type="text" id="img-name" placeholder="Ej: Perro, Carta, Dibujo" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label class="block text-xs text-neutral-400 mb-1">Texto disparador en el chat (exacto)</label>
-                    <input type="text" id="img-trigger" placeholder="genera una imagen de un perro" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label class="block text-xs text-neutral-400 mb-2">Imagen a revelar</label>
-                    <label class="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-[#383838] rounded-2xl cursor-pointer bg-[#141414] hover:bg-[#191919] transition-colors overflow-hidden relative">
-                        <img id="img-preview" class="hidden w-full h-full object-contain p-2" alt="Preview">
-                        <div id="img-placeholder" class="flex flex-col items-center justify-center text-center p-4">
-                            <span class="text-xs text-neutral-300 font-medium">Toca para seleccionar imagen de la galería</span>
-                            <span class="text-[11px] text-neutral-500 mt-1">Se comprime y se guarda en local</span>
-                        </div>
-                        <input type="file" id="img-file-input" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="bag-enabled" onchange="saveConfig()" class="sr-only peer">
+                        <div class="w-11 h-6 bg-neutral-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                     </label>
                 </div>
-                <div class="flex gap-2">
-                    <button onclick="deleteCurrentImagePreset()" class="text-xs px-3 py-2.5 rounded-xl bg-red-500/10 text-red-400">Eliminar</button>
-                    <button onclick="saveImagePresetData()" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium">Guardar imagen</button>
-                </div>
-            </div>
-        </section>
 
-        <!-- ================= PESTAÑA 3: MAP ================= -->
-        <section id="section-map" class="space-y-4 hidden">
-            <div class="card p-4 flex items-center justify-between">
-                <div>
-                    <h2 class="text-sm font-semibold">Búsqueda Silenciosa en Maps</h2>
-                    <p class="text-xs text-neutral-400">Envía la búsqueda a tu página `map.html`</p>
-                </div>
-                <label class="relative inline-flex items-center cursor-pointer">
-                    <input type="checkbox" id="map-enabled" onchange="saveConfig()" class="sr-only peer">
-                    <div class="w-11 h-6 bg-neutral-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-            </div>
-
-            <div class="card p-4 space-y-3.5">
-                <div>
-                    <label class="block text-xs text-neutral-400 mb-1">Disparador 1 (Capitales)</label>
-                    <input type="text" id="map-trigger-capital" oninput="saveConfig()" value="capital de" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
+                <!-- Selector de Rutina Guardada -->
+                <div class="card p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-medium text-neutral-300">Seleccionar Lista Activa</label>
+                        <button onclick="createNewBagPreset()" class="text-xs text-blue-400 font-medium">+ Crear nueva lista</button>
+                    </div>
+                    <select id="bag-preset-select" onchange="loadSelectedBagPreset()" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3 py-2.5 text-sm outline-none">
+                    </select>
                 </div>
 
-                <div>
-                    <label class="block text-xs text-neutral-400 mb-1">Disparador 2 (Lugares directos)</label>
-                    <input type="text" id="map-trigger-place" oninput="saveConfig()" value="lugar" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
-                </div>
-            </div>
-        </section>
+                <!-- Campos de Edición de la Rutina Activa -->
+                <div class="card p-4 space-y-3.5">
+                    <div>
+                        <label class="block text-xs text-neutral-400 mb-1">1. Nombre de la Lista (Reconocimiento)</label>
+                        <input type="text" id="bag-name" placeholder="Ej: Canciones, Películas, Bebidas" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
+                    </div>
 
+                    <div>
+                        <label class="block text-xs text-neutral-400 mb-1">2. Palabra a forzar</label>
+                        <input type="text" id="bag-force-word" placeholder="Ej: Bohemian Rhapsody" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 text-amber-300 font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-neutral-400 mb-1">3. Palabra clave identificadora (Disparador)</label>
+                        <input type="text" id="bag-trigger" placeholder="Ej: canciones" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
+                        <p class="text-[11px] text-neutral-500 mt-1">Flujo: escribe <span class="text-neutral-300 font-mono">33  </span> (posición + doble espacio) y aparece <span class="text-neutral-300 font-mono">"Dame una lista de 100 "</span>; luego escribes esta palabra clave (ej: <span class="text-neutral-300 font-mono">canciones</span>) y se usa la lista que la tenga como disparador.</p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-xs text-neutral-400">4. Elementos de la Lista (Exactamente 100)</label>
+                            <span id="bag-count" class="text-xs font-mono text-neutral-400">0 / 100</span>
+                        </div>
+                        <textarea id="bag-list" rows="8" placeholder="Pega aquí tus 100 elementos uno por línea..." class="w-full bg-[#141414] border border-[#333] rounded-xl p-3 text-xs leading-relaxed outline-none focus:border-blue-500 font-mono"></textarea>
+
+                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-[#282828]">
+                            <button onclick="shuffleBagList()" class="text-xs px-3 py-2 rounded-lg bg-[#282828] hover:bg-[#333] text-neutral-300">Mezclar orden</button>
+                            <div class="flex gap-2">
+                                <button onclick="deleteCurrentBagPreset()" class="text-xs px-3 py-2 rounded-lg bg-red-500/10 text-red-400">Eliminar</button>
+                                <button onclick="saveCurrentBagPreset()" class="text-xs px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium">Guardar Lista</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PESTAÑA 2: IMÁGENES -->
+            <section id="section-images" class="space-y-4 hidden">
+                <div class="card p-4 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-sm font-semibold">Predicción de Imagen</h2>
+                        <p class="text-xs text-neutral-400">Simula 5s de carga y revela tu foto</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="img-enabled" onchange="saveConfig()" class="sr-only peer">
+                        <div class="w-11 h-6 bg-neutral-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                    </label>
+                </div>
+
+                <div class="card p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-medium text-neutral-300">Seleccionar imagen</label>
+                        <button onclick="createNewImagePreset()" class="text-xs text-blue-400 font-medium">+ Nueva imagen</button>
+                    </div>
+                    <select id="img-preset-select" onchange="loadSelectedImagePreset()" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3 py-2.5 text-sm outline-none"></select>
+                </div>
+
+                <div class="card p-4 space-y-4">
+                    <div>
+                        <label class="block text-xs text-neutral-400 mb-1">Nombre (solo para ti)</label>
+                        <input type="text" id="img-name" placeholder="Ej: Perro, Carta, Dibujo" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-neutral-400 mb-1">Texto disparador en el chat (exacto)</label>
+                        <input type="text" id="img-trigger" placeholder="genera una imagen de un perro" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-neutral-400 mb-2">Imagen a revelar</label>
+                        <label class="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-[#383838] rounded-2xl cursor-pointer bg-[#141414] hover:bg-[#191919] transition-colors overflow-hidden relative">
+                            <img id="img-preview" class="hidden w-full h-full object-contain p-2" alt="Preview">
+                            <div id="img-placeholder" class="flex flex-col items-center justify-center text-center p-4">
+                                <span class="text-xs text-neutral-300 font-medium">Toca para seleccionar imagen de la galería</span>
+                                <span class="text-[11px] text-neutral-500 mt-1">Se comprime y se guarda en local</span>
+                            </div>
+                            <input type="file" id="img-file-input" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
+                        </label>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="deleteCurrentImagePreset()" class="text-xs px-3 py-2.5 rounded-xl bg-red-500/10 text-red-400">Eliminar</button>
+                        <button onclick="saveImagePresetData()" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium">Guardar imagen</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PESTAÑA 3: MAP -->
+            <section id="section-map" class="space-y-4 hidden">
+                <div class="card p-4 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-sm font-semibold">Búsqueda Silenciosa en Maps</h2>
+                        <p class="text-xs text-neutral-400">Envía la búsqueda a tu página `map.html`</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="map-enabled" onchange="saveConfig()" class="sr-only peer">
+                        <div class="w-11 h-6 bg-neutral-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                    </label>
+                </div>
+
+                <div class="card p-4 space-y-3.5">
+                    <div>
+                        <label class="block text-xs text-neutral-400 mb-1">Disparador 1 (Capitales)</label>
+                        <input type="text" id="map-trigger-capital" oninput="saveConfig()" value="capital de" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-neutral-400 mb-1">Disparador 2 (Lugares directos)</label>
+                        <input type="text" id="map-trigger-place" oninput="saveConfig()" value="lugar" class="w-full bg-[#141414] border border-[#333] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-blue-500">
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ================= 2. INSTRUCCIONES ================= -->
+    <main id="view-instrucciones" class="px-4 pt-2 max-w-xl mx-auto space-y-4 hidden">
+        <div class="card p-4 space-y-1.5">
+            <h2 class="text-base font-semibold">Guía de uso para tu presentación</h2>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+                Aquí tienes paso a paso cómo preparar y ejecutar cada dinámica en el chat de manera natural y sin complicaciones.
+            </p>
+        </div>
+
+        <div class="card p-4 space-y-2">
+            <h3 class="text-sm font-semibold text-blue-400">Listas con número (Force Bag)</h3>
+            <p class="text-xs text-neutral-300 leading-relaxed">
+                En <strong>Inicio &gt; Force Bag</strong> puedes elegir una lista (canciones, películas, bebidas, países o crear una nueva), definir cuál será la respuesta elegida y asignar su palabra clave (por ejemplo: <strong>canciones</strong>).
+            </p>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+                Durante la rutina, pídele a una persona un número del 1 al 100, escríbelo en la caja del chat seguido de <strong>dos espacios</strong> (por ejemplo: <span class="text-neutral-200 font-mono">33  </span>) y completa la frase con la categoría. Al enviarlo, la respuesta elegida aparecerá justo en el número indicado.
+            </p>
+        </div>
+
+        <div class="card p-4 space-y-2">
+            <h3 class="text-sm font-semibold text-blue-400">Revelación de imágenes</h3>
+            <p class="text-xs text-neutral-300 leading-relaxed">
+                En <strong>Inicio &gt; Imágenes</strong> selecciona la foto que quieres mostrar, toca el recuadro para subirla desde tu dispositivo y escribe la frase exacta que dirás o escribirás en el chat (por ejemplo: <span class="text-neutral-200 font-mono">genera una imagen de un perro</span>). No olvides pulsar <strong>Guardar imagen</strong>.
+            </p>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+                Cuando envíes esa frase en el chat, se mostrará una espera de 5 segundos simulando que se está creando la imagen y luego aparecerá tu fotografía.
+            </p>
+        </div>
+
+        <div class="card p-4 space-y-2">
+            <h3 class="text-sm font-semibold text-blue-400">Búsqueda de capitales y lugares (Map)</h3>
+            <p class="text-xs text-neutral-300 leading-relaxed">
+                En <strong>Inicio &gt; Map</strong> puedes revisar o cambiar las frases que activan la búsqueda (por defecto: <strong>capital de</strong> y <strong>lugar</strong>).
+            </p>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+                En el chat, escribe por ejemplo <span class="text-neutral-200 font-mono">capital de Francia</span> o <span class="text-neutral-200 font-mono">lugar Torre Eiffel</span>. El chat responderá indicando la capital o el sitio y mostrará el mapa directamente ahí mismo.
+            </p>
+        </div>
+
+        <div class="card p-4 space-y-2">
+            <h3 class="text-sm font-semibold text-blue-400">Recomendaciones antes de empezar</h3>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+                Haz una prueba rápida antes de tu presentación, asegúrate de guardar tus cambios tras editar listas o imágenes y usa un chat nuevo cada vez que quieras empezar desde cero.
+            </p>
+        </div>
     </main>
 
     <script>
@@ -546,6 +606,27 @@
             map: { enabled: true, triggerCapital: 'capital de', triggerPlace: 'lugar' }
         };
 
+        function switchMenu(menu) {
+            const isInicio = menu === 'inicio';
+            document.getElementById('view-inicio').classList.toggle('hidden', !isInicio);
+            document.getElementById('view-instrucciones').classList.toggle('hidden', isInicio);
+
+            const btnInicio = document.getElementById('menu-inicio');
+            const btnInst = document.getElementById('menu-instrucciones');
+
+            if (isInicio) {
+                btnInicio.classList.add('tab-active');
+                btnInicio.classList.remove('text-neutral-400');
+                btnInst.classList.remove('tab-active');
+                btnInst.classList.add('text-neutral-400');
+            } else {
+                btnInst.classList.add('tab-active');
+                btnInst.classList.remove('text-neutral-400');
+                btnInicio.classList.remove('tab-active');
+                btnInicio.classList.add('text-neutral-400');
+            }
+        }
+
         function loadConfig() {
             let parsed = {};
             try { parsed = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) {}
@@ -618,7 +699,7 @@
             preset.name = document.getElementById('bag-name').value.trim();
             preset.forceWord = document.getElementById('bag-force-word').value.trim();
             preset.trigger = document.getElementById('bag-trigger').value.trim();
-            
+
             const rawLines = document.getElementById('bag-list').value
                 .split('\n')
                 .map(line => line.trim())
